@@ -1,0 +1,7 @@
+{
+  "name": "dotfile",
+  "description": "persnonal dotfiles",
+  "author": "eivmosn",
+  "license": "ISC",
+  "packageManager": "pnpm@10.28.2"
+}
