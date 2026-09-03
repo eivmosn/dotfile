@@ -1,6 +1,6 @@
 # Setup Computer 💻
 
-![preview](./banner/2026-02-02%2011.49.35.png)
+![preview](./banner/2026-09-03.png)
 
 ### Homebrew
 
@@ -15,9 +15,9 @@ https://github.com/Schniz/fnm
 
 https://pnpm.io/installation#using-homebrew
 
-### Wezterm 
+### Ghostty 
 
-https://wezterm.org/install/macos.html#homebrew
+https://ghostty.org
 
 ### Starship
 

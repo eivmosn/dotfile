@@ -1,14 +1,25 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
-[┌───────────────────>](bold green)
-[│](bold green) $directory$git_branch$package$nodejs$time
-[└─>](bold green) """
+[](yellow) $directory
+$git_branch$package$nodejs${custom.npm}
+[](green) """
+
+add_newline = true
+
+[custom.npm]
+description = "show pnpm version"
+command = "pnpm -v"
+detect_files = ['package.json']
+style = "bold yellow"
+format = "[ v$output]($style) "
 
 [time]
 disabled = false
+style = "bold white"
 format = '[\[$time\]]($style)'
 time_format = '%T'
+
 
 [aws]
 symbol = "  "
@@ -47,6 +58,7 @@ symbol = " "
 symbol = " "
 
 [git_branch]
+format = "[$symbol$branch(:$remote_branch)]($style) "
 symbol = " "
 
 [golang]
@@ -92,7 +104,7 @@ symbol = "󰆥 "
 symbol = " "
 
 [nodejs]
-symbol = " "
+format = '[ $version](bold green) '
 
 [ocaml]
 symbol = " "
@@ -143,6 +155,7 @@ Void = " "
 Windows = "󰍲 "
 
 [package]
+format = "[$symbol($version )]($style)"
 symbol = "󰏗 "
 display_private = true
 
