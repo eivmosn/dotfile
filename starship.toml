@@ -1,19 +1,16 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
-[](yellow) $directory
-$git_branch$package$nodejs${custom.npm}
+[](yellow) $directory$git_branch$package$nodejs
 [](green) """
 
-add_newline = true
+add_newline = false
 
-[custom.npm]
-description = "show pnpm version"
-command = "pnpm -v"
-detect_files = ['package.json']
-style = "bold yellow"
-format = "[ v$output]($style) "
+# 全局兜底：任何模块的命令超时都不再刷警告
+command_timeout = 2000
 
+# time 模块：当前不在 format 中，仅作为备用样式保留
+# 想显示请在 format 里加 $time
 [time]
 disabled = false
 style = "bold white"
